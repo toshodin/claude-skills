@@ -14,19 +14,17 @@ assuming my answer.
 
 | Skill | What it does | When it fires |
 |---|---|---|
+| [`do-it-right`](do-it-right/) | The 13-step build loop: plan, implement, review, ship. Nothing ships until an independent review comes back clean and a saved end-to-end test is green. | Building a feature, fixing a bug, making something faster |
 | [`shakedown`](shakedown/) | An adversarial hardening campaign over a surface that already exists. Hunts the four ways agent-built software rots: fabricated data behind a convincing UI, features built but never wired in, two implementations of the same job, and net-new work that recreates something already there. | Taking an app from "built but unvetted" to "vetted and trusted" |
 
-Companion skills, in their own repo:
+They compose. `do-it-right` is the loop for work you are **creating**, `shakedown`
+attacks work that already **exists** and hands each fix back to `do-it-right` at its
+gate. `shakedown` also uses the bug path bundled with `do-it-right`
+([`diagnosing-bugs`](do-it-right/references/diagnosing-bugs.md)) to reproduce before
+fixing, so a phantom is dismissed with evidence rather than patched.
 
-| Skill | What it does | Where |
-|---|---|---|
-| `do-it-right` | The 13-step build loop: plan, implement, review, ship. Nothing ships until an independent review is clean and an e2e test is green. | [toshodin/do-it-right](https://github.com/toshodin/do-it-right) |
-| `diagnosing-bugs` | Reproduce and minimise before fixing, so a phantom is dismissed with evidence rather than patched. | ships inside the same repo, at [`references/diagnosing-bugs.md`](https://github.com/toshodin/do-it-right/blob/main/references/diagnosing-bugs.md) |
-
-`shakedown` hands off to both at its fix gate: `do-it-right` runs the build and
-review, `diagnosing-bugs` runs the reproduce step. Install `do-it-right` alongside
-it to get the full loop. Without them `shakedown` still runs end to end, it just
-applies its own fix discipline inline rather than delegating.
+Each still works alone. Installed on its own, `shakedown` applies its own fix
+discipline inline rather than delegating.
 
 ## Install
 
@@ -34,7 +32,7 @@ Clone the whole set into your skills directory:
 
 ```bash
 git clone https://github.com/toshodin/claude-skills.git /tmp/claude-skills
-cp -r /tmp/claude-skills/shakedown ~/.claude/skills/shakedown
+cp -r /tmp/claude-skills/do-it-right /tmp/claude-skills/shakedown ~/.claude/skills/
 ```
 
 Or take a single skill by copying just its folder. A skill is plain markdown, so
