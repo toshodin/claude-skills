@@ -16,14 +16,17 @@ assuming my answer.
 |---|---|---|
 | [`shakedown`](shakedown/) | An adversarial hardening campaign over a surface that already exists. Hunts the four ways agent-built software rots: fabricated data behind a convincing UI, features built but never wired in, two implementations of the same job, and net-new work that recreates something already there. | Taking an app from "built but unvetted" to "vetted and trusted" |
 
-Companion skill, in its own repo:
+Companion skills, in their own repo:
 
-| Skill | What it does |
-|---|---|
-| [`do-it-right`](https://github.com/toshodin/do-it-right) | The 13-step build loop: plan, implement, review, ship. Nothing ships until an independent review is clean and an e2e test is green. |
+| Skill | What it does | Where |
+|---|---|---|
+| `do-it-right` | The 13-step build loop: plan, implement, review, ship. Nothing ships until an independent review is clean and an e2e test is green. | [toshodin/do-it-right](https://github.com/toshodin/do-it-right) |
+| `diagnosing-bugs` | Reproduce and minimise before fixing, so a phantom is dismissed with evidence rather than patched. | ships inside the same repo, at [`references/diagnosing-bugs.md`](https://github.com/toshodin/do-it-right/blob/main/references/diagnosing-bugs.md) |
 
-`shakedown` invokes `do-it-right` at its fix gate, so install both if you want the
-full loop. Each works alone.
+`shakedown` hands off to both at its fix gate: `do-it-right` runs the build and
+review, `diagnosing-bugs` runs the reproduce step. Install `do-it-right` alongside
+it to get the full loop. Without them `shakedown` still runs end to end, it just
+applies its own fix discipline inline rather than delegating.
 
 ## Install
 
