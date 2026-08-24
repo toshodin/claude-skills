@@ -16,10 +16,17 @@ assuming my answer.
 |---|---|---|
 | [`do-it-right`](do-it-right/) | The 13-step build loop: plan, implement, review, ship. Nothing ships until an independent review comes back clean and a saved end-to-end test is green. | Building a feature, fixing a bug, making something faster |
 | [`shakedown`](shakedown/) | An adversarial hardening campaign over a surface that already exists. Hunts the four ways agent-built software rots: fabricated data behind a convincing UI, features built but never wired in, two implementations of the same job, and net-new work that recreates something already there. | Taking an app from "built but unvetted" to "vetted and trusted" |
+| [`triage-it`](triage-it/) | Turns a reported problem into one of six decided verdicts, backed by a failing test and cited code. Treats the reporter's words as untrusted data, and stops at a draft for a human to promote. | A bug report, support ticket or complaint that needs deciding before anyone builds |
 
-They compose. `do-it-right` is the loop for work you are **creating**, `shakedown`
-attacks work that already **exists** and hands each fix back to `do-it-right` at its
-gate. `shakedown` also uses the bug path bundled with `do-it-right`
+They compose, and they cover three different moments:
+
+- **`triage-it`** decides what a report actually is. Someone complained.
+- **`do-it-right`** builds and reviews the fix. A human promoted the verdict.
+- **`shakedown`** hunts what nobody reported yet, before anyone gets the chance.
+
+A `reproduced` verdict from `triage-it` hands `do-it-right` a failing test that is
+already written, which is the start of its red-green cycle. `shakedown` hands each
+fix it finds back to `do-it-right` at its gate, and uses the bug path bundled there
 ([`diagnosing-bugs`](do-it-right/references/diagnosing-bugs.md)) to reproduce before
 fixing, so a phantom is dismissed with evidence rather than patched.
 
@@ -32,7 +39,7 @@ Clone the whole set into your skills directory:
 
 ```bash
 git clone https://github.com/toshodin/claude-skills.git /tmp/claude-skills
-cp -r /tmp/claude-skills/do-it-right /tmp/claude-skills/shakedown ~/.claude/skills/
+cp -r /tmp/claude-skills/do-it-right /tmp/claude-skills/shakedown /tmp/claude-skills/triage-it ~/.claude/skills/
 ```
 
 Or take a single skill by copying just its folder. A skill is plain markdown, so
